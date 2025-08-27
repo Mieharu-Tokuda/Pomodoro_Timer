@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Timer } from "../../domain/entities/Timer";
 import { TimerService } from "../../domain/services/TimerService";
-import { TimerSession, TimerStats } from "../../shared/types";
+import type { TimerSession, TimerStats } from "../../shared/types";
 import { DEFAULT_TIMER_SETTINGS } from "../../shared/constants/timerConstants";
 import { formatTime } from "../../shared/utils/timeUtils";
 

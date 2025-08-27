@@ -1,4 +1,4 @@
-import { TimerSettings } from "../types";
+import type { TimerSettings } from "../types";
 
 // デフォルトのタイマー設定
 export const DEFAULT_TIMER_SETTINGS: TimerSettings = {

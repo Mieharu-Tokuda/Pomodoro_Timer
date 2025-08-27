@@ -1,4 +1,4 @@
-import { TimerState, SessionType, TimerSession } from "../../shared/types";
+import type { TimerState, SessionType, TimerSession } from "../../shared/types";
 import {
     TIMER_STATES,
     SESSION_TYPES,

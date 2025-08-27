@@ -1,5 +1,5 @@
-import React from "react";
-import { SessionType } from "../../../shared/types";
+
+import type { SessionType } from "../../../shared/types";
 import { SESSION_TYPES } from "../../../shared/constants/timerConstants";
 import "./TimerDisplay.css";
 

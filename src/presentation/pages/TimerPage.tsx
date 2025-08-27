@@ -1,4 +1,4 @@
-import React from "react";
+
 import { TimerDisplay } from "../components/Timer/TimerDisplay";
 import { TimerControls } from "../components/Timer/TimerControls";
 import { useTimer } from "../hooks/useTimer";

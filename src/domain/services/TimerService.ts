@@ -1,5 +1,5 @@
 import { Timer } from "../entities/Timer";
-import { SessionType, TimerSession, TimerStats } from "../../shared/types";
+import type { SessionType, TimerSession, TimerStats } from "../../shared/types";
 import { SESSION_TYPES } from "../../shared/constants/timerConstants";
 
 /**
