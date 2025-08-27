@@ -1,4 +1,4 @@
-import { TIME_CONSTANTS } from '../../shared/constants/timerConstants';
+import { TIME_CONSTANTS } from "../../shared/constants/timerConstants";
 
 /**
  * 時間を表現する値オブジェクト
@@ -8,7 +8,7 @@ export class Duration {
 
     constructor(seconds: number) {
         if (seconds < 0) {
-            throw new Error('Duration cannot be negative');
+            throw new Error("Duration cannot be negative");
         }
         this.seconds = Math.floor(seconds);
     }
@@ -54,7 +54,9 @@ export class Duration {
     toString(): string {
         const minutes = this.getMinutes();
         const seconds = this.getRemainingSeconds();
-        return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        return `${minutes.toString().padStart(2, "0")}:${seconds
+            .toString()
+            .padStart(2, "0")}`;
     }
 
     /**

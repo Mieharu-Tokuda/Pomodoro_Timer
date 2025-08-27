@@ -53,7 +53,7 @@
 .timer-display__time {
     font-size: 4rem;
     font-weight: 700;
-    font-family: 'Courier New', monospace;
+    font-family: "Courier New", monospace;
     margin: 1rem 0;
     text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     letter-spacing: 0.2rem;
@@ -85,11 +85,11 @@
         padding: 1.5rem;
         min-height: 250px;
     }
-    
+
     .timer-display__time {
         font-size: 3rem;
     }
-    
+
     .timer-display__session-type {
         font-size: 1rem;
     }
@@ -100,7 +100,7 @@
         padding: 1rem;
         min-height: 200px;
     }
-    
+
     .timer-display__time {
         font-size: 2.5rem;
     }

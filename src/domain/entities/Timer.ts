@@ -1,6 +1,9 @@
-import { TimerState, SessionType, TimerSession } from '../../shared/types';
-import { TIMER_STATES, SESSION_TYPES } from '../../shared/constants/timerConstants';
-import { minutesToSeconds } from '../../shared/utils/timeUtils';
+import { TimerState, SessionType, TimerSession } from "../../shared/types";
+import {
+    TIMER_STATES,
+    SESSION_TYPES,
+} from "../../shared/constants/timerConstants";
+import { minutesToSeconds } from "../../shared/utils/timeUtils";
 
 export class Timer {
     private session: TimerSession;
@@ -55,14 +58,19 @@ export class Timer {
      * セッションIDを生成
      */
     private generateSessionId(): string {
-        return `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+        return `session_${Date.now()}_${Math.random()
+            .toString(36)
+            .substr(2, 9)}`;
     }
 
     /**
      * タイマーを開始
      */
     public start(): void {
-        if (this.session.state === TIMER_STATES.IDLE || this.session.state === TIMER_STATES.PAUSED) {
+        if (
+            this.session.state === TIMER_STATES.IDLE ||
+            this.session.state === TIMER_STATES.PAUSED
+        ) {
             this.session.state = TIMER_STATES.RUNNING;
             this.session.startTime = new Date();
         }
@@ -91,9 +99,12 @@ export class Timer {
      * タイマーを更新（1秒進める）
      */
     public tick(): void {
-        if (this.session.state === TIMER_STATES.RUNNING && this.session.remainingTime > 0) {
+        if (
+            this.session.state === TIMER_STATES.RUNNING &&
+            this.session.remainingTime > 0
+        ) {
             this.session.remainingTime--;
-            
+
             if (this.session.remainingTime === 0) {
                 this.session.state = TIMER_STATES.COMPLETED;
                 this.session.endTime = new Date();
@@ -119,7 +130,7 @@ export class Timer {
             // 実際のアプリケーションでは、完了したセッション数を追跡する必要があります
             return SESSION_TYPES.SHORT_BREAK;
         }
-        
+
         // 現在のセッションが休憩セッションの場合
         return SESSION_TYPES.WORK;
     }

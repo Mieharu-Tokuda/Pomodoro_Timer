@@ -1,6 +1,6 @@
-import { Timer } from '../entities/Timer';
-import { SessionType, TimerSession, TimerStats } from '../../shared/types';
-import { SESSION_TYPES } from '../../shared/constants/timerConstants';
+import { Timer } from "../entities/Timer";
+import { SessionType, TimerSession, TimerStats } from "../../shared/types";
+import { SESSION_TYPES } from "../../shared/constants/timerConstants";
 
 /**
  * タイマー関連のビジネスロジックを提供するドメインサービス
@@ -40,9 +40,9 @@ export class TimerService {
      */
     public tickTimer(): void {
         this.timer.tick();
-        
+
         // セッションが完了した場合の処理
-        if (this.timer.getState() === 'completed') {
+        if (this.timer.getState() === "completed") {
             this.handleSessionCompletion();
         }
     }
@@ -60,7 +60,7 @@ export class TimerService {
     private handleSessionCompletion(): void {
         const completedSession = this.timer.getCurrentSession();
         this.completedSessions.push(completedSession);
-        
+
         // ストリークの更新
         if (completedSession.type === SESSION_TYPES.WORK) {
             this.currentStreak++;
@@ -75,17 +75,21 @@ export class TimerService {
      */
     public getStats(): TimerStats {
         const workSessions = this.completedSessions.filter(
-            session => session.type === SESSION_TYPES.WORK
+            (session) => session.type === SESSION_TYPES.WORK
         );
         const breakSessions = this.completedSessions.filter(
-            session => session.type === SESSION_TYPES.SHORT_BREAK || session.type === SESSION_TYPES.LONG_BREAK
+            (session) =>
+                session.type === SESSION_TYPES.SHORT_BREAK ||
+                session.type === SESSION_TYPES.LONG_BREAK
         );
 
         const totalWorkTime = workSessions.reduce(
-            (total, session) => total + session.duration, 0
+            (total, session) => total + session.duration,
+            0
         );
         const totalBreakTime = breakSessions.reduce(
-            (total, session) => total + session.duration, 0
+            (total, session) => total + session.duration,
+            0
         );
 
         return {
@@ -137,14 +141,14 @@ export class TimerService {
      */
     public predictNextSessionType(): SessionType {
         const currentType = this.timer.getSessionType();
-        
+
         if (currentType === SESSION_TYPES.WORK) {
             // 作業セッションの後は休憩
             // 長い休憩の条件をチェック（簡易実装）
             const workSessionCount = this.completedSessions.filter(
-                session => session.type === SESSION_TYPES.WORK
+                (session) => session.type === SESSION_TYPES.WORK
             ).length;
-            
+
             // 4セッションごとに長い休憩（実際のアプリケーションでは設定から取得）
             if (workSessionCount > 0 && workSessionCount % 4 === 0) {
                 return SESSION_TYPES.LONG_BREAK;
@@ -160,27 +164,27 @@ export class TimerService {
      * セッションが完了しているかどうかを判定
      */
     public isSessionCompleted(): boolean {
-        return this.timer.getState() === 'completed';
+        return this.timer.getState() === "completed";
     }
 
     /**
      * タイマーが実行中かどうかを判定
      */
     public isRunning(): boolean {
-        return this.timer.getState() === 'running';
+        return this.timer.getState() === "running";
     }
 
     /**
      * タイマーが一時停止中かどうかを判定
      */
     public isPaused(): boolean {
-        return this.timer.getState() === 'paused';
+        return this.timer.getState() === "paused";
     }
 
     /**
      * タイマーがアイドル状態かどうかを判定
      */
     public isIdle(): boolean {
-        return this.timer.getState() === 'idle';
+        return this.timer.getState() === "idle";
     }
 }
