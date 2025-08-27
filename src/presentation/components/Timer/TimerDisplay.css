@@ -1,0 +1,107 @@
+.timer-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    min-height: 300px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.timer-display--work {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+}
+
+.timer-display--short-break {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+}
+
+.timer-display--long-break {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #333;
+}
+
+.timer-display--running {
+    transform: scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.timer-display--completed {
+    background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+    animation: pulse 2s infinite;
+}
+
+.timer-display--idle {
+    opacity: 0.9;
+}
+
+.timer-display__session-type {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.timer-display__time {
+    font-size: 4rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    margin: 1rem 0;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.2rem;
+}
+
+.timer-display__status {
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.9;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .timer-display {
+        padding: 1.5rem;
+        min-height: 250px;
+    }
+    
+    .timer-display__time {
+        font-size: 3rem;
+    }
+    
+    .timer-display__session-type {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .timer-display {
+        padding: 1rem;
+        min-height: 200px;
+    }
+    
+    .timer-display__time {
+        font-size: 2.5rem;
+    }
+}

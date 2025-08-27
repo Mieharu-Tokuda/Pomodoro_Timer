@@ -1,0 +1,106 @@
+.timer-controls {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.timer-controls__buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.timer-controls__button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    min-width: 120px;
+    justify-content: center;
+}
+
+.timer-controls__button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.timer-controls__button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.timer-controls__button--start {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+}
+
+.timer-controls__button--start:hover {
+    background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+}
+
+.timer-controls__button--pause {
+    background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+    color: white;
+}
+
+.timer-controls__button--pause:hover {
+    background: linear-gradient(135deg, #F57C00 0%, #E65100 100%);
+}
+
+.timer-controls__button--reset {
+    background: linear-gradient(135deg, #9E9E9E 0%, #757575 100%);
+    color: white;
+}
+
+.timer-controls__button--reset:hover {
+    background: linear-gradient(135deg, #757575 0%, #616161 100%);
+}
+
+.timer-controls__button--next {
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+    color: white;
+}
+
+.timer-controls__button--next:hover {
+    background: linear-gradient(135deg, #1976D2 0%, #1565C0 100%);
+}
+
+.timer-controls__button svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .timer-controls__buttons {
+        gap: 0.75rem;
+    }
+    
+    .timer-controls__button {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+        min-width: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .timer-controls__buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+    
+    .timer-controls__button {
+        width: 100%;
+        max-width: 200px;
+        margin: 0 auto;
+    }
+}

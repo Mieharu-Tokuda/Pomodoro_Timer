@@ -1,0 +1,140 @@
+.timer-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.timer-page__container {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.timer-page__header {
+    text-align: center;
+    padding: 2rem 2rem 1rem;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.timer-page__title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.timer-page__subtitle {
+    font-size: 1.1rem;
+    margin: 0;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+.timer-page__main {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.timer-page__footer {
+    padding: 1.5rem 2rem;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+.timer-page__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    text-align: center;
+}
+
+.timer-page__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.timer-page__stat-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timer-page__stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #495057;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .timer-page {
+        padding: 0.5rem;
+    }
+    
+    .timer-page__container {
+        border-radius: 1rem;
+    }
+    
+    .timer-page__header {
+        padding: 1.5rem 1.5rem 1rem;
+    }
+    
+    .timer-page__title {
+        font-size: 2rem;
+    }
+    
+    .timer-page__subtitle {
+        font-size: 1rem;
+    }
+    
+    .timer-page__main {
+        padding: 1.5rem;
+        gap: 1.5rem;
+    }
+    
+    .timer-page__footer {
+        padding: 1rem 1.5rem;
+    }
+    
+    .timer-page__stats {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .timer-page__header {
+        padding: 1rem 1rem 0.5rem;
+    }
+    
+    .timer-page__title {
+        font-size: 1.75rem;
+    }
+    
+    .timer-page__main {
+        padding: 1rem;
+        gap: 1rem;
+    }
+    
+    .timer-page__footer {
+        padding: 0.75rem 1rem;
+    }
+    
+    .timer-page__stat-value {
+        font-size: 1.25rem;
+    }
+}
