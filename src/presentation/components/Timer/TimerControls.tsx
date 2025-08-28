@@ -1,4 +1,3 @@
-
 import "./TimerControls.css";
 
 interface TimerControlsProps {

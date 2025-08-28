@@ -1,4 +1,3 @@
-
 import type { SessionType } from "../../../shared/types";
 import { SESSION_TYPES } from "../../../shared/constants/timerConstants";
 import "./TimerDisplay.css";

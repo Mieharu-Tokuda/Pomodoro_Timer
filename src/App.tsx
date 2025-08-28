@@ -1,4 +1,3 @@
-
 import { TimerPage } from "./presentation/pages/TimerPage";
 import "./App.css";
 
